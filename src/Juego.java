@@ -1,0 +1,173 @@
+/**
+ * Coordina una partida de buscaminas. Recibe las jugadas, revisa que esten
+ * permitidas, aplica las reglas y actualiza el estado de la partida. No
+ * imprime nada: si una jugada no se puede hacer, deja la explicacion en
+ * el mensaje.
+ */
+public class Juego {
+
+    /** Tablero sobre el que se juega la partida. */
+    private final Tablero tablero;
+    /** Estado actual de la partida. */
+    private EstadoJuego estado;
+    /** Explicacion de por que no se pudo hacer la ultima jugada, o vacio si se hizo. */
+    private String mensaje;
+
+    /**
+     * Crea una partida nueva con el tablero que corresponde a la dificultad.
+     *
+     * @param dificultad nivel de dificultad elegido
+     */
+    public Juego(Dificultad dificultad) {
+        tablero = new Tablero(dificultad.getFilas(), dificultad.getColumnas(), dificultad.getMinas());
+        estado = EstadoJuego.EN_CURSO;
+        mensaje = "";
+    }
+
+    /**
+     * Revela una casilla. Si tiene mina se pierde la partida; si con ella ya
+     * quedan reveladas todas las casillas sin mina, se gana.
+     *
+     * @param fila    fila de la casilla
+     * @param columna columna de la casilla
+     */
+    public void revelar(int fila, int columna) {
+        mensaje = "";
+        if (esJugadaPermitida(fila, columna)) {
+            if (tablero.estaMarcada(fila, columna)) {
+                mensaje = "Esa casilla tiene bandera, quitala con 'm' antes de revelarla";
+            } else if (tablero.revelar(fila, columna)) {
+                estado = EstadoJuego.PERDIDO;
+                tablero.revelarMinas();
+            } else if (tablero.todasLasSegurasReveladas()) {
+                estado = EstadoJuego.GANADO;
+            }
+        }
+    }
+
+    /**
+     * Pone o quita la bandera de una casilla.
+     *
+     * @param fila    fila de la casilla
+     * @param columna columna de la casilla
+     */
+    public void marcar(int fila, int columna) {
+        mensaje = "";
+        if (esJugadaPermitida(fila, columna)) {
+            tablero.alternarMarca(fila, columna);
+        }
+    }
+
+    /**
+     * Revisa las reglas comunes a revelar y marcar: la partida sigue, la
+     * casilla existe y todavia no esta revelada. Si alguna no se cumple,
+     * guarda la explicacion en el mensaje.
+     *
+     * @param fila    fila de la casilla
+     * @param columna columna de la casilla
+     * @return true si la jugada se puede hacer
+     */
+    private boolean esJugadaPermitida(int fila, int columna) {
+        boolean permitida = false;
+        if (estado != EstadoJuego.EN_CURSO) {
+            mensaje = "La partida ya termino";
+        } else if (!tablero.estaDentro(fila, columna)) {
+            mensaje = "La casilla (" + fila + "," + columna + ") esta fuera del tablero";
+        } else if (tablero.estaRevelada(fila, columna)) {
+            mensaje = "Esa casilla ya esta revelada";
+        } else {
+            permitida = true;
+        }
+        return permitida;
+    }
+
+    /**
+     * Devuelve el estado actual de la partida.
+     *
+     * @return el estado actual de la partida
+     */
+    public EstadoJuego getEstado() {
+        return estado;
+    }
+
+    /**
+     * Devuelve la explicacion de por que no se hizo la ultima jugada.
+     *
+     * @return la explicacion de por que no se hizo la ultima jugada, o una
+     *         cadena vacia si se hizo
+     */
+    public String getMensaje() {
+        return mensaje;
+    }
+
+    /**
+     * Devuelve el numero de minas menos el numero de banderas puestas.
+     *
+     * @return el numero de minas menos el numero de banderas puestas
+     */
+    public int getMinasRestantes() {
+        return tablero.getMinasRestantes();
+    }
+
+    /**
+     * Devuelve el numero de filas del tablero.
+     *
+     * @return el numero de filas del tablero
+     */
+    public int getNumeroFilas() {
+        return tablero.getNumeroFilas();
+    }
+
+    /**
+     * Devuelve el numero de columnas del tablero.
+     *
+     * @return el numero de columnas del tablero
+     */
+    public int getNumeroColumnas() {
+        return tablero.getNumeroColumnas();
+    }
+
+    /**
+     * Indica si la casilla ya fue revelada.
+     *
+     * @param fila    fila de la casilla
+     * @param columna columna de la casilla
+     * @return true si la casilla ya fue revelada
+     */
+    public boolean estaRevelada(int fila, int columna) {
+        return tablero.estaRevelada(fila, columna);
+    }
+
+    /**
+     * Indica si la casilla tiene bandera.
+     *
+     * @param fila    fila de la casilla
+     * @param columna columna de la casilla
+     * @return true si la casilla tiene bandera
+     */
+    public boolean estaMarcada(int fila, int columna) {
+        return tablero.estaMarcada(fila, columna);
+    }
+
+    /**
+     * Indica si la casilla tiene mina.
+     *
+     * @param fila    fila de la casilla
+     * @param columna columna de la casilla
+     * @return true si la casilla tiene mina
+     */
+    public boolean tieneMina(int fila, int columna) {
+        return tablero.tieneMina(fila, columna);
+    }
+
+    /**
+     * Devuelve el numero de minas alrededor de la casilla.
+     *
+     * @param fila    fila de la casilla
+     * @param columna columna de la casilla
+     * @return el numero de minas alrededor de la casilla
+     */
+    public int getMinasVecinas(int fila, int columna) {
+        return tablero.getMinasVecinas(fila, columna);
+    }
+}

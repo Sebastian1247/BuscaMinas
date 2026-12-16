@@ -1,0 +1,19 @@
+# Clases compiladas (se generan con javac)
+bin/
+*.class
+
+# Carpeta de dependencias, vacia en este proyecto
+lib/
+
+# Proyecto base (Juego de la Vida), no forma parte de esta entrega
+Proyecto1/
+
+# README de referencia de otro proyecto
+README_Ejemplo.md
+
+# Archivos de IntelliJ IDEA y del sistema operativo
+.idea/
+*.iml
+out/
+.DS_Store
+Thumbs.db
