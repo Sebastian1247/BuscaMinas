@@ -136,7 +136,11 @@ public class ConsolaBuscaMinas {
         while (!jugadaLeida) {
             System.out.print("Tu jugada: ");
             String texto = Keyboard.readString();
-            String[] partes = (texto == null) ? new String[0] : texto.trim().split("\\s+");
+            // Si la lectura falla, Keyboard regresa null y se toma como jugada vacia
+            String[] partes = new String[0];
+            if (texto != null) {
+                partes = texto.trim().split("\\s+");
+            }
             if (partes.length != 3 || !esEnteroNoNegativo(partes[1]) || !esEnteroNoNegativo(partes[2])) {
                 System.out.println("Formato invalido. Ejemplo: r 3 4");
             } else {
