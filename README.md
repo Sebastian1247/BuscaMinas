@@ -131,11 +131,10 @@ La validación está dividida según quién conoce cada regla. La consola valida
 
 ### App
 
-Punto de entrada del programa. Solo crea la vista e inicia el juego. Su constructor es privado porque la clase únicamente contiene `main` y no se crean objetos de ella.
+Punto de entrada del programa. Solo crea la vista e inicia el juego.
 
 | Método | Acceso | Descripción |
 |---|---|---|
-| `App()` | private | Impide crear objetos de la clase |
 | `main(String[] args)` | public static | Crea `ConsolaBuscaMinas` y llama a `iniciar()` |
 
 ### ConsolaBuscaMinas

@@ -11,8 +11,8 @@ Proyecto1/
 # README de referencia de otro proyecto
 README_Ejemplo.md
 
-# Guion personal para explicar el codigo
-Guion_Codigo_BuscaMinas.pdf
+# Documentos personales (guion para explicar el codigo)
+docs/
 
 # Archivos de IntelliJ IDEA y del sistema operativo
 .idea/
