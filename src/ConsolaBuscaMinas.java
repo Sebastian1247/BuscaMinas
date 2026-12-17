@@ -18,8 +18,7 @@ public class ConsolaBuscaMinas {
      */
     public void iniciar() {
         System.out.println("===== BUSCAMINAS =====");
-        Dificultad dificultad = pedirDificultad();
-        Juego juego = new Juego(dificultad);
+        Juego juego = crearJuego();
         mostrarInstrucciones();
 
         while (juego.getEstado() == EstadoJuego.EN_CURSO) {
@@ -40,26 +39,52 @@ public class ConsolaBuscaMinas {
     }
 
     /**
-     * Muestra los niveles de dificultad y repite la pregunta hasta que la
-     * opcion sea valida.
+     * Muestra los niveles de dificultad mas una opcion personalizada y crea
+     * la partida con lo que elija el usuario.
      *
-     * @return la dificultad elegida
+     * @return la partida nueva
      */
-    private Dificultad pedirDificultad() {
+    private Juego crearJuego() {
         Dificultad[] niveles = Dificultad.values();
+        int opcionPersonalizada = niveles.length + 1;
         System.out.println("Elige la dificultad:");
         for (int i = 0; i < niveles.length; i++) {
             System.out.printf("%d) %-13s %dx%d, %d minas%n", i + 1, niveles[i],
                     niveles[i].getFilas(), niveles[i].getColumnas(), niveles[i].getMinas());
         }
-        System.out.print("Opcion: ");
-        int opcion = Keyboard.readInt();
-        while (opcion < 1 || opcion > niveles.length) {
-            System.out.print("Error, ingresa una opcion entre 1 y " + niveles.length + ": ");
-            opcion = Keyboard.readInt();
+        System.out.printf("%d) %-13s tu eliges el tamano y las minas%n", opcionPersonalizada, "PERSONALIZADO");
+        int opcion = pedirNumero("Opcion", 1, opcionPersonalizada);
+
+        Juego juego;
+        if (opcion == opcionPersonalizada) {
+            int filas = pedirNumero("Filas", Juego.MIN_FILAS, Juego.MAX_FILAS);
+            int columnas = pedirNumero("Columnas", Juego.MIN_COLUMNAS, Juego.MAX_COLUMNAS);
+            int minas = pedirNumero("Minas", Juego.MIN_MINAS, Juego.maximoMinas(filas, columnas));
+            juego = new Juego(filas, columnas, minas);
+        } else {
+            juego = new Juego(niveles[opcion - 1]);
         }
         System.out.println();
-        return niveles[opcion - 1];
+        return juego;
+    }
+
+    /**
+     * Pide un numero entero y repite la pregunta hasta que este dentro del
+     * rango indicado.
+     *
+     * @param texto  nombre del dato que se pide
+     * @param minimo valor minimo permitido
+     * @param maximo valor maximo permitido
+     * @return el numero ingresado, entre minimo y maximo
+     */
+    private int pedirNumero(String texto, int minimo, int maximo) {
+        System.out.print(texto + " (" + minimo + "-" + maximo + "): ");
+        int numero = Keyboard.readInt();
+        while (numero < minimo || numero > maximo) {
+            System.out.print("Error, ingresa un numero entre " + minimo + " y " + maximo + ": ");
+            numero = Keyboard.readInt();
+        }
+        return numero;
     }
 
     /**

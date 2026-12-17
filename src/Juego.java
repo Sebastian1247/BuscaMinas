@@ -6,6 +6,17 @@
  */
 public class Juego {
 
+    /** Numero minimo de filas de un tablero personalizado. */
+    public static final int MIN_FILAS = 5;
+    /** Numero maximo de filas de un tablero personalizado. */
+    public static final int MAX_FILAS = 24;
+    /** Numero minimo de columnas de un tablero personalizado. */
+    public static final int MIN_COLUMNAS = 5;
+    /** Numero maximo de columnas de un tablero personalizado. */
+    public static final int MAX_COLUMNAS = 30;
+    /** Numero minimo de minas de un tablero personalizado. */
+    public static final int MIN_MINAS = 1;
+
     /** Tablero sobre el que se juega la partida. */
     private final Tablero tablero;
     /** Estado actual de la partida. */
@@ -19,9 +30,35 @@ public class Juego {
      * @param dificultad nivel de dificultad elegido
      */
     public Juego(Dificultad dificultad) {
-        tablero = new Tablero(dificultad.getFilas(), dificultad.getColumnas(), dificultad.getMinas());
+        this(dificultad.getFilas(), dificultad.getColumnas(), dificultad.getMinas());
+    }
+
+    /**
+     * Crea una partida nueva con un tablero personalizado. Los valores deben
+     * estar dentro de los limites MIN_ y MAX_ de esta clase y las minas no
+     * deben pasar de {@link #maximoMinas(int, int)}.
+     *
+     * @param filas    numero de filas del tablero
+     * @param columnas numero de columnas del tablero
+     * @param minas    numero de minas del tablero
+     */
+    public Juego(int filas, int columnas, int minas) {
+        tablero = new Tablero(filas, columnas, minas);
         estado = EstadoJuego.EN_CURSO;
         mensaje = "";
+    }
+
+    /**
+     * Calcula cuantas minas caben como maximo en un tablero. Se restan las 9
+     * casillas de la zona segura del primer clic; si hubiera mas minas, no
+     * habria lugar para colocarlas todas.
+     *
+     * @param filas    numero de filas del tablero
+     * @param columnas numero de columnas del tablero
+     * @return el numero maximo de minas que admite el tablero
+     */
+    public static int maximoMinas(int filas, int columnas) {
+        return filas * columnas - 9;
     }
 
     /**

@@ -1,6 +1,6 @@
 # Buscaminas recursivo
 
-Implementación en Java del Buscaminas para consola, desarrollada para la materia de Tecnologías de Programación. El jugador elige una de tres dificultades y descubre casillas o coloca banderas escribiendo coordenadas, hasta revelar todas las casillas sin mina o pisar una.
+Implementación en Java del Buscaminas para consola, desarrollada para la materia de Tecnologías de Programación. El jugador elige una de tres dificultades, o un tablero personalizado, y descubre casillas o coloca banderas escribiendo coordenadas, hasta revelar todas las casillas sin mina o pisar una.
 
 El requisito central del proyecto es el uso de recursividad, que aparece en el revelado en cascada: al descubrir una casilla sin minas alrededor, el juego abre automáticamente toda la zona vacía que la rodea. El proyecto toma como base la estructura del Proyecto 1 (Juego de la Vida): un tablero de casillas en consola con coordenadas de fila y columna, lectura con `Keyboard`, el mismo manejo de bordes y la misma convención de un solo `return` por método.
 
@@ -17,7 +17,7 @@ También puede abrirse en cualquier IDE con soporte para Java (VS Code, IntelliJ
 
 ## Flujo de una partida
 
-Al iniciar se muestran los tres niveles de dificultad y se pide elegir uno. La opción se vuelve a pedir mientras no sea un número entre 1 y 3. Después se explican el formato de las jugadas y el significado de los símbolos.
+Al iniciar se muestran los tres niveles de dificultad y una cuarta opción, personalizado, y se pide elegir una. La opción se vuelve a pedir mientras no sea un número entre 1 y 4. Con la opción personalizada se piden las filas (5 a 24), las columnas (5 a 30) y las minas (de 1 a filas × columnas − 9), y cada dato se vuelve a pedir mientras esté fuera de su rango. Después se explican el formato de las jugadas y el significado de los símbolos.
 
 Cada turno muestra el número de minas restantes y el tablero, con los números de columna arriba y los de fila a la izquierda. El jugador escribe su jugada con el formato `letra fila columna`:
 
@@ -111,6 +111,8 @@ En cambio, `tieneMina` se mantiene como booleano: es una propiedad independiente
 
 `Dificultad` también es una enumeración, porque los niveles son un conjunto fijo y cada uno guarda sus propios datos (filas, columnas y minas). La vista arma el menú recorriendo `Dificultad.values()`, así que agregar un nivel no requiere modificar la consola.
 
+El tablero personalizado no es una constante del enum, porque sus valores los decide el jugador en cada partida. Por eso `Juego` tiene un segundo constructor que recibe filas, columnas y minas, y el constructor que recibe una `Dificultad` solo le pasa sus datos a ese. Los límites del tablero personalizado son reglas del juego y viven en `Juego` (`MIN_FILAS`, `MAX_FILAS`, `MIN_COLUMNAS`, `MAX_COLUMNAS`, `MIN_MINAS` y `maximoMinas()`); la consola solo los usa para saber qué rango pedir. El máximo de minas es filas × columnas − 9: las 9 casillas de la zona segura del primer clic no pueden tener mina, y si se pidieran más minas que las casillas restantes, el sorteo de posiciones nunca terminaría. El máximo de 30 columnas también mantiene el tablero dentro del ancho de la consola.
+
 ### Contadores de casillas
 
 `Tablero` lleva dos contadores, `casillasReveladas` y `casillasMarcadas`, que se actualizan en cada jugada. Comprobar la victoria se reduce a comparar `casillasReveladas` con el total de casillas sin mina, y las minas restantes a una resta, sin recorrer el tablero en cada turno. El contador de reveladas solo incluye casillas sin mina, porque las minas únicamente se revelan al perder.
@@ -145,7 +147,8 @@ Vista en consola y única clase que utiliza `Keyboard` y `System.out`. Contiene 
 |---|---|---|
 | `ConsolaBuscaMinas()` | public | Crea la vista |
 | `iniciar()` | public | Ejecuta una partida completa: pide la dificultad, repite el ciclo de mostrar el tablero y leer una jugada mientras la partida siga, y muestra el resultado |
-| `pedirDificultad()` | private | Lista los niveles y repite la pregunta hasta recibir una opción válida |
+| `crearJuego()` | private | Lista los niveles y la opción personalizada, y crea la partida con lo que elija el jugador |
+| `pedirNumero(String texto, int minimo, int maximo)` | private | Pide un entero y repite la pregunta hasta que esté dentro del rango |
 | `mostrarInstrucciones()` | private | Explica el formato de las jugadas y los símbolos |
 | `mostrarTablero(Juego juego)` | private | Dibuja el tablero con los números de fila y columna |
 | `obtenerSimbolo(Juego juego, int fila, int columna)` | private | Decide el símbolo de una casilla según su estado |
@@ -154,11 +157,14 @@ Vista en consola y única clase que utiliza `Keyboard` y `System.out`. Contiene 
 
 ### Juego
 
-Coordina una partida: recibe las jugadas, revisa que estén permitidas, aplica las reglas y actualiza el estado. Crea su `Tablero` a partir de la dificultad elegida. No imprime nada.
+Coordina una partida: recibe las jugadas, revisa que estén permitidas, aplica las reglas y actualiza el estado. Crea su `Tablero` a partir de la dificultad elegida o de los datos del tablero personalizado. No imprime nada.
 
 | Método | Acceso | Descripción |
 |---|---|---|
+| `MIN_FILAS`, `MAX_FILAS`, `MIN_COLUMNAS`, `MAX_COLUMNAS`, `MIN_MINAS` | public static final | Límites del tablero personalizado |
 | `Juego(Dificultad dificultad)` | public | Crea la partida con el tablero que corresponde al nivel |
+| `Juego(int filas, int columnas, int minas)` | public | Crea la partida con un tablero personalizado |
+| `maximoMinas(int filas, int columnas)` | public static | Máximo de minas que admite un tablero: filas × columnas − 9 |
 | `revelar(int fila, int columna)` | public | Revela una casilla; si tiene mina la partida se pierde y se muestran todas las minas, y si ya no quedan casillas seguras ocultas se gana |
 | `marcar(int fila, int columna)` | public | Pone o quita la bandera de una casilla |
 | `esJugadaPermitida(int fila, int columna)` | private | Revisa que la partida siga, que la casilla exista y que no esté revelada; si algo falla, guarda el motivo en el mensaje |
@@ -221,12 +227,11 @@ Estados de la partida: `EN_CURSO`, `GANADO` y `PERDIDO`. La vista repite el cicl
 
 ### Keyboard
 
-Utilería de lectura de teclado proporcionada en el curso (Lewis y Loftus), con métodos estáticos. El juego utiliza `readInt()` para la dificultad y `readString()` para las jugadas. En esta versión, `readInt()` ya no imprime su propio mensaje de error en inglés cuando la entrada no es un número; solo devuelve `Integer.MIN_VALUE`, y la consola muestra su propio mensaje y vuelve a preguntar.
+Utilería de lectura de teclado proporcionada en el curso (Lewis y Loftus), con métodos estáticos. El juego utiliza `readInt()` para la dificultad y los datos del tablero personalizado, y `readString()` para las jugadas. En esta versión, `readInt()` ya no imprime su propio mensaje de error en inglés cuando la entrada no es un número; solo devuelve `Integer.MIN_VALUE`, y la consola muestra su propio mensaje y vuelve a preguntar.
 
 ## Trabajo futuro
 
 - **Historial de jugadas.** Igual que `HistorialMovimientos` en el Proyecto 1, podría registrarse cada jugada para mostrarla al final de la partida.
-- **Dificultad personalizada.** Una opción adicional en el menú permitiría al jugador elegir filas, columnas y minas; bastaría con un segundo constructor en `Juego`, limitando las minas a filas × columnas − 9 para respetar la zona segura de la primera jugada.
 - **Abrir alrededor de un número.** En el Buscaminas clásico, revelar un número que ya tiene a su alrededor tantas banderas como minas abre todas sus vecinas restantes. Se implementaría reutilizando `revelarEnCascada()`.
 - **Resultados como enumeración.** Si el juego tuviera varias vistas o idiomas, los mensajes de `Juego` podrían reemplazarse por una enumeración de resultados (`FUERA_DEL_TABLERO`, `YA_REVELADA`, etc.) que cada vista tradujera a su propio texto.
 - **Otra partida sin reiniciar.** Un ciclo en `ConsolaBuscaMinas.iniciar()` permitiría jugar de nuevo al terminar.
