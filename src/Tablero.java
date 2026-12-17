@@ -189,7 +189,7 @@ public class Tablero {
      *
      * @return true si ya se revelaron todas las casillas que no tienen mina
      */
-    public boolean todasLasSegurasReveladas() {
+    public boolean estaDespejado() {
         return casillasReveladas == numeroFilas * numeroColumnas - numeroMinas;
     }
 

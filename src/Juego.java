@@ -30,13 +30,13 @@ public class Juego {
      * @param dificultad nivel de dificultad elegido
      */
     public Juego(Dificultad dificultad) {
-        this(dificultad.getFilas(), dificultad.getColumnas(), dificultad.getMinas());
+        this(dificultad.getNumeroFilas(), dificultad.getNumeroColumnas(), dificultad.getNumeroMinas());
     }
 
     /**
      * Crea una partida nueva con un tablero personalizado. Los valores deben
      * estar dentro de los limites MIN_ y MAX_ de esta clase y las minas no
-     * deben pasar de maximoMinas(filas, columnas).
+     * deben pasar de calcularMaximoMinas(filas, columnas).
      *
      * @param filas    numero de filas del tablero
      * @param columnas numero de columnas del tablero
@@ -57,7 +57,7 @@ public class Juego {
      * @param columnas numero de columnas del tablero
      * @return el numero maximo de minas que admite el tablero
      */
-    public static int maximoMinas(int filas, int columnas) {
+    public static int calcularMaximoMinas(int filas, int columnas) {
         return filas * columnas - 9;
     }
 
@@ -76,7 +76,7 @@ public class Juego {
             } else if (tablero.revelar(fila, columna)) {
                 estado = EstadoJuego.PERDIDO;
                 tablero.revelarMinas();
-            } else if (tablero.todasLasSegurasReveladas()) {
+            } else if (tablero.estaDespejado()) {
                 estado = EstadoJuego.GANADO;
             }
         }

@@ -11,23 +11,23 @@ public enum Dificultad {
     EXPERTO(16, 30, 99);
 
     /** Numero de filas del tablero. */
-    private final int filas;
+    private final int numeroFilas;
     /** Numero de columnas del tablero. */
-    private final int columnas;
+    private final int numeroColumnas;
     /** Numero de minas que se colocan en el tablero. */
-    private final int minas;
+    private final int numeroMinas;
 
     /**
      * Crea un nivel de dificultad.
      *
-     * @param filas    numero de filas del tablero
-     * @param columnas numero de columnas del tablero
-     * @param minas    numero de minas del tablero
+     * @param numeroFilas    numero de filas del tablero
+     * @param numeroColumnas numero de columnas del tablero
+     * @param numeroMinas    numero de minas del tablero
      */
-    Dificultad(int filas, int columnas, int minas) {
-        this.filas = filas;
-        this.columnas = columnas;
-        this.minas = minas;
+    Dificultad(int numeroFilas, int numeroColumnas, int numeroMinas) {
+        this.numeroFilas = numeroFilas;
+        this.numeroColumnas = numeroColumnas;
+        this.numeroMinas = numeroMinas;
     }
 
     /**
@@ -35,8 +35,8 @@ public enum Dificultad {
      *
      * @return el numero de filas del tablero
      */
-    public int getFilas() {
-        return filas;
+    public int getNumeroFilas() {
+        return numeroFilas;
     }
 
     /**
@@ -44,8 +44,8 @@ public enum Dificultad {
      *
      * @return el numero de columnas del tablero
      */
-    public int getColumnas() {
-        return columnas;
+    public int getNumeroColumnas() {
+        return numeroColumnas;
     }
 
     /**
@@ -53,7 +53,7 @@ public enum Dificultad {
      *
      * @return el numero de minas del tablero
      */
-    public int getMinas() {
-        return minas;
+    public int getNumeroMinas() {
+        return numeroMinas;
     }
 }

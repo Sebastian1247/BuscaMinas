@@ -50,7 +50,7 @@ public class ConsolaBuscaMinas {
         System.out.println("Elige la dificultad:");
         for (int i = 0; i < niveles.length; i++) {
             System.out.printf("%d) %-13s %dx%d, %d minas%n", i + 1, niveles[i],
-                    niveles[i].getFilas(), niveles[i].getColumnas(), niveles[i].getMinas());
+                    niveles[i].getNumeroFilas(), niveles[i].getNumeroColumnas(), niveles[i].getNumeroMinas());
         }
         System.out.printf("%d) %-13s tu eliges el tamano y las minas%n", opcionPersonalizada, "PERSONALIZADO");
         int opcion = pedirNumero("Opcion", 1, opcionPersonalizada);
@@ -59,7 +59,7 @@ public class ConsolaBuscaMinas {
         if (opcion == opcionPersonalizada) {
             int filas = pedirNumero("Filas", Juego.MIN_FILAS, Juego.MAX_FILAS);
             int columnas = pedirNumero("Columnas", Juego.MIN_COLUMNAS, Juego.MAX_COLUMNAS);
-            int minas = pedirNumero("Minas", Juego.MIN_MINAS, Juego.maximoMinas(filas, columnas));
+            int minas = pedirNumero("Minas", Juego.MIN_MINAS, Juego.calcularMaximoMinas(filas, columnas));
             juego = new Juego(filas, columnas, minas);
         } else {
             juego = new Juego(niveles[opcion - 1]);
@@ -189,13 +189,13 @@ public class ConsolaBuscaMinas {
      * digitos para que siempre quepa en un int y Integer.parseInt no lance
      * NumberFormatException.
      *
-     * @param s texto a revisar
+     * @param texto texto a revisar
      * @return true si el texto es un entero no negativo de hasta 9 digitos
      */
-    private boolean esEnteroNoNegativo(String s) {
-        boolean esValido = !s.isEmpty() && s.length() <= 9;
-        for (int i = 0; esValido && i < s.length(); i++) {
-            if (!Character.isDigit(s.charAt(i))) {
+    private boolean esEnteroNoNegativo(String texto) {
+        boolean esValido = !texto.isEmpty() && texto.length() <= 9;
+        for (int i = 0; esValido && i < texto.length(); i++) {
+            if (!Character.isDigit(texto.charAt(i))) {
                 esValido = false;
             }
         }

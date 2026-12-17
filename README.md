@@ -111,7 +111,7 @@ En cambio, `tieneMina` se mantiene como booleano: es una propiedad independiente
 
 `Dificultad` también es una enumeración, porque los niveles son un conjunto fijo y cada uno guarda sus propios datos (filas, columnas y minas). La vista arma el menú recorriendo `Dificultad.values()`, así que agregar un nivel no requiere modificar la consola.
 
-El tablero personalizado no es una constante del enum, porque sus valores los decide el jugador en cada partida. Por eso `Juego` tiene un segundo constructor que recibe filas, columnas y minas, y el constructor que recibe una `Dificultad` solo le pasa sus datos a ese. Los límites del tablero personalizado son reglas del juego y viven en `Juego` (`MIN_FILAS`, `MAX_FILAS`, `MIN_COLUMNAS`, `MAX_COLUMNAS`, `MIN_MINAS` y `maximoMinas()`); la consola solo los usa para saber qué rango pedir. El máximo de minas es filas × columnas − 9: las 9 casillas de la zona segura del primer clic no pueden tener mina, y si se pidieran más minas que las casillas restantes, el sorteo de posiciones nunca terminaría. El máximo de 30 columnas también mantiene el tablero dentro del ancho de la consola.
+El tablero personalizado no es una constante del enum, porque sus valores los decide el jugador en cada partida. Por eso `Juego` tiene un segundo constructor que recibe filas, columnas y minas, y el constructor que recibe una `Dificultad` solo le pasa sus datos a ese. Los límites del tablero personalizado son reglas del juego y viven en `Juego` (`MIN_FILAS`, `MAX_FILAS`, `MIN_COLUMNAS`, `MAX_COLUMNAS`, `MIN_MINAS` y `calcularMaximoMinas()`); la consola solo los usa para saber qué rango pedir. El máximo de minas es filas × columnas − 9: las 9 casillas de la zona segura del primer clic no pueden tener mina, y si se pidieran más minas que las casillas restantes, el sorteo de posiciones nunca terminaría. El máximo de 30 columnas también mantiene el tablero dentro del ancho de la consola.
 
 ### Contadores de casillas
 
@@ -153,7 +153,7 @@ Vista en consola y única clase que utiliza `Keyboard` y `System.out`. Contiene 
 | `mostrarTablero(Juego juego)` | private | Dibuja el tablero con los números de fila y columna |
 | `obtenerSimbolo(Juego juego, int fila, int columna)` | private | Decide el símbolo de una casilla según su estado |
 | `leerYEjecutarJugada(Juego juego)` | private | Lee `letra fila columna`, valida el formato y llama a `revelar` o `marcar`; repite la lectura si el formato es incorrecto |
-| `esEnteroNoNegativo(String s)` | private | Comprueba que el texto sea un entero no negativo de hasta 9 dígitos |
+| `esEnteroNoNegativo(String texto)` | private | Comprueba que el texto sea un entero no negativo de hasta 9 dígitos |
 
 ### Juego
 
@@ -164,7 +164,7 @@ Coordina una partida: recibe las jugadas, revisa que estén permitidas, aplica l
 | `MIN_FILAS`, `MAX_FILAS`, `MIN_COLUMNAS`, `MAX_COLUMNAS`, `MIN_MINAS` | public static final | Límites del tablero personalizado |
 | `Juego(Dificultad dificultad)` | public | Crea la partida con el tablero que corresponde al nivel |
 | `Juego(int filas, int columnas, int minas)` | public | Crea la partida con un tablero personalizado |
-| `maximoMinas(int filas, int columnas)` | public static | Máximo de minas que admite un tablero: filas × columnas − 9 |
+| `calcularMaximoMinas(int filas, int columnas)` | public static | Máximo de minas que admite un tablero: filas × columnas − 9 |
 | `revelar(int fila, int columna)` | public | Revela una casilla; si tiene mina la partida se pierde y se muestran todas las minas, y si ya no quedan casillas seguras ocultas se gana |
 | `marcar(int fila, int columna)` | public | Pone o quita la bandera de una casilla |
 | `esJugadaPermitida(int fila, int columna)` | private | Revisa que la partida siga, que la casilla exista y que no esté revelada; si algo falla, guarda el motivo en el mensaje |
@@ -187,7 +187,7 @@ Crea y guarda la matriz de casillas, coloca las minas, calcula las minas vecinas
 | `contarMinasVecinas(int fila, int columna)` | private | Cuenta las minas en las 8 casillas de alrededor; ignora las posiciones fuera del tablero |
 | `alternarMarca(int fila, int columna)` | public | Pone o quita la bandera y actualiza el contador de marcadas |
 | `revelarMinas()` | public | Revela todas las minas al perder |
-| `todasLasSegurasReveladas()` | public | Verdadero cuando ya se revelaron todas las casillas sin mina |
+| `estaDespejado()` | public | Verdadero cuando ya se revelaron todas las casillas sin mina |
 | `estaDentro(int fila, int columna)` | public | Comprueba si una posición existe en el tablero |
 | `estaRevelada`, `estaMarcada`, `tieneMina`, `getMinasVecinas` | public | Consultas sobre la casilla de una posición |
 | `getMinasRestantes()` | public | Minas menos banderas puestas |
@@ -214,8 +214,8 @@ Los tres niveles del juego: `PRINCIPIANTE`, `INTERMEDIO` y `EXPERTO`. Cada const
 
 | Método | Acceso | Descripción |
 |---|---|---|
-| `Dificultad(int filas, int columnas, int minas)` | private | Constructor de cada constante |
-| `getFilas()`, `getColumnas()`, `getMinas()` | public | Datos del tablero del nivel |
+| `Dificultad(int numeroFilas, int numeroColumnas, int numeroMinas)` | private | Constructor de cada constante |
+| `getNumeroFilas()`, `getNumeroColumnas()`, `getNumeroMinas()` | public | Datos del tablero del nivel |
 
 ### EstadoCasilla (enum)
 
