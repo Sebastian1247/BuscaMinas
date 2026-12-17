@@ -3,5 +3,8 @@
     "java.project.outputPath": "bin",
     "java.project.referencedLibraries": [
         "lib/**/*.jar"
-    ]
+    ],
+    "code-runner.executorMap": {
+        "java": "cmd /c \"cd /d $workspaceRoot && javac -encoding UTF-8 -d bin src/*.java && java -cp bin App\""
+    }
 }
