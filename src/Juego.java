@@ -36,7 +36,7 @@ public class Juego {
     /**
      * Crea una partida nueva con un tablero personalizado. Los valores deben
      * estar dentro de los limites MIN_ y MAX_ de esta clase y las minas no
-     * deben pasar de {@link #maximoMinas(int, int)}.
+     * deben pasar de maximoMinas(filas, columnas).
      *
      * @param filas    numero de filas del tablero
      * @param columnas numero de columnas del tablero

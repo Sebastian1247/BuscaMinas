@@ -1,7 +1,7 @@
 /**
  * Vista del juego en consola. Pide la dificultad, lee las jugadas, dibuja
  * el tablero y muestra el resultado. No contiene reglas del juego: todas
- * las decisiones las toma {@link Juego}.
+ * las decisiones las toma Juego.
  */
 public class ConsolaBuscaMinas {
 
@@ -151,7 +151,7 @@ public class ConsolaBuscaMinas {
     /**
      * Lee el texto "letra fila columna" y le pasa la jugada al juego. Aqui
      * solo se revisa el formato del texto; si la casilla existe o si ya
-     * esta revelada lo decide {@link Juego}, porque son reglas del juego.
+     * esta revelada lo decide Juego, porque son reglas del juego.
      * Repite la pregunta hasta que el formato sea correcto.
      *
      * @param juego partida en la que se hace la jugada

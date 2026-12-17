@@ -68,32 +68,26 @@ public class Tablero {
 
     /**
      * Metodo recursivo. Revela la casilla y, si no tiene minas alrededor,
-     * se llama a si mismo con sus 8 vecinas.
-     * <p>
-     * Casos base (no hace nada): la posicion esta fuera del tablero, o la
-     * casilla ya fue revelada o tiene bandera. Las posiciones fuera del
-     * tablero no se revisan antes: el try/catch atrapa la excepcion y la
-     * casilla se toma como no oculta. El try solo envuelve la lectura de la
-     * casilla y no la llamada recursiva, para no atrapar por error
-     * excepciones de otras llamadas.
-     * <p>
-     * No hace falta revisar si hay mina: solo se expande desde casillas con
-     * 0 minas vecinas, asi que sus vecinas nunca tienen mina. Como cada
-     * casilla se revela antes de llamar a sus vecinas, ninguna se visita dos
-     * veces y la recursion siempre termina.
+     * se llama a si mismo con sus 8 vecinas. Casos base (no hace nada): la
+     * posicion esta fuera del tablero, o la casilla ya fue revelada o tiene
+     * bandera.
      *
      * @param fila    fila de la casilla
      * @param columna columna de la casilla
      */
     private void revelarEnCascada(int fila, int columna) {
+        // Fuera del tablero se lanza la excepcion y la casilla se toma como no oculta.
+        // El try solo envuelve la lectura, no la llamada recursiva.
         boolean estaOculta = false;
         try {
             estaOculta = casillas[fila][columna].estaOculta();
         } catch (ArrayIndexOutOfBoundsException e) {}
 
         if (estaOculta) {
+            // Se revela antes de llamar a las vecinas, asi ninguna se visita dos veces
             casillas[fila][columna].revelar();
             casillasReveladas++;
+            // Solo se expande desde casillas con 0, asi que sus vecinas nunca tienen mina
             if (casillas[fila][columna].getMinasVecinas() == 0) {
                 for (int i = fila - 1; i <= fila + 1; i++) {
                     for (int k = columna - 1; k <= columna + 1; k++) {
